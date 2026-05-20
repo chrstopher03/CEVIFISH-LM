@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Registro de Ventas - CEVIFISH</title>
+<link rel="stylesheet" href="estilos.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+
+</head>
+
+<body>
+
+<div class="max-w-7xl mx-auto">
+
+<div class="flex flex-col lg:flex-row justify-between items-center gap-6 mb-10">
+
+<div>
+<h1 class="text-6xl font-black gradient">
+REGISTRO DE VENTAS
+</h1>
+
+<p class="text-zinc-400 mt-3">
+Sistema premium de administración CEVIFISH
+</p>
+</div>
+
+<div class="flex gap-4">
+
+<button onclick="downloadPDF()" class="btn btn-blue">
+📄 Descargar PDF
+</button>
+
+<button onclick="printFactura()" class="btn btn-green">
+🖨 Imprimir Factura
+</button>
+
+<button onclick="clearSales()" class="btn btn-red">
+🗑 Limpiar
+</button>
+
+</div>
+
+</div>
+
+<!-- RESUMEN -->
+
+<div class="grid md:grid-cols-3 gap-6 mb-10">
+
+<div class="glass card">
+<h2 class="text-zinc-400 text-lg">
+Ventas del día
+</h2>
+
+<h1 id="dailySales" class="text-5xl font-black text-green-400 mt-3">
+$0
+</h1>
+</div>
+
+<div class="glass card">
+<h2 class="text-zinc-400 text-lg">
+Pedidos realizados
+</h2>
+
+<h1 id="totalOrders" class="text-5xl font-black text-cyan-400 mt-3">
+0
+</h1>
+</div>
+
+<div class="glass card">
+<h2 class="text-zinc-400 text-lg">
+Producto más vendido
+</h2>
+
+<h1 id="topProduct" class="text-3xl font-black text-purple-400 mt-3">
+-
+</h1>
+</div>
+
+</div>
+
+<!-- GRAFICA -->
+
+<div class="glass card mb-10">
+
+<h1 class="text-4xl font-black mb-8 gradient">
+Gráfica de Ventas
+</h1>
+
+<canvas id="salesChart"></canvas>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="glass card">
+
+<h1 class="text-4xl font-black mb-8 gradient">
+Historial de Pedidos
+</h1>
+
+<div class="table-scroll">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Imagen</th>
+<th>Producto</th>
+<th>Extras</th>
+<th>Precio</th>
+<th>Fecha</th>
+</tr>
+
+</thead>
+
+<tbody id="salesTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FACTURA -->
+
+<div id="factura" class="factura hidden">
+
+<h1>CEVIFISH-LM</h1>
+
+<p>Restaurant Premium</p>
+
+<div class="line"></div>
+
+<div id="facturaContenido"></div>
+
+<div class="line"></div>
+
+<p id="facturaTotal"></p>
+
+<p style="text-align:center;margin-top:15px;">
+Gracias por su compra
+</p>
+
+</div>
+
+
+<!-- PREMIUM APP NAV -->
+
+<nav class="premium-nav hidden-nav">
+  <!-- INICIO -->
+
+  <button
+  onclick="window.location.href='index.html'"
+  class="premium-item active">
+
+    <div class="premium-icon">
+
+      <i data-lucide="house"></i>
+
+    </div>
+
+    <p>
+      Inicio
+    </p>
+
+  </button>
+
+  <!-- FACTURADOS -->
+
+  <button
+  onclick="window.location.href='registro.html'"
+  class="premium-item">
+
+    <div class="premium-icon">
+
+      <i data-lucide="receipt-text"></i>
+
+    </div>
+
+    <p>
+      Facturados
+    </p>
+
+  </button>
+
+</nav>
+
+<script>
+lucide.createIcons();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="funciones.js">
+
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "CEVIFISH-LM",
+  "short_name": "CEVIFISH",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#06b6d4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "4.jpeg",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "4.jpeg",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
